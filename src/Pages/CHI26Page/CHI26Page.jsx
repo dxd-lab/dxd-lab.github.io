@@ -170,7 +170,7 @@ export const CHI26Page = () => {
                   >
                     <img
                       className="chi26-person-link-icon"
-                      src={`${process.env.PUBLIC_URL}/icons/home.svg`}
+                      src={`/icons/home.svg`}
                       alt="Homepage"
                     />
                   </a>

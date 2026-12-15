@@ -124,7 +124,7 @@ export const PeoplePage = (props) => {
                         <img
                           className="linkBtn"
                           ref={element}
-                          src={`${process.env.PUBLIC_URL}/icons/home.svg`}
+                          src={`/icons/home.svg`}
                           alt=""
                         />
                       </a>
@@ -138,7 +138,7 @@ export const PeoplePage = (props) => {
                         <img
                           className="linkBtn"
                           ref={element}
-                          src={`${process.env.PUBLIC_URL}/icons/email.svg`}
+                          src={`/icons/email.svg`}
                           alt=""
                         />
                       </a>
@@ -151,7 +151,7 @@ export const PeoplePage = (props) => {
         <img
           className="line"
           ref={element}
-          src={`${process.env.PUBLIC_URL}/icons/line.svg`}
+          src={`/icons/line.svg`}
           alt="line"
         />
         <div ref={element} className="title">
