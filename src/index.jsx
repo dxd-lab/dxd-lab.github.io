@@ -4,6 +4,12 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+// Redirect legacy HashRouter URLs (e.g. "/#/people") to clean paths ("/people")
+// so links shared before the switch to BrowserRouter keep working.
+if (window.location.hash.startsWith('#/')) {
+  window.history.replaceState(null, '', window.location.hash.slice(1));
+}
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
