@@ -1,7 +1,11 @@
 import React, { useCallback } from "react";
 import newsdata from "../../Data/news.json";
 
-export const NewsContainer = ({ limit, showTitle = false }) => {
+export const NewsContainer = ({
+  limit,
+  showTitle = false,
+  titleTag: TitleTag = "div",
+}) => {
   const element = useCallback((node) => {
     const options = {
       root: null, // viewport
@@ -29,9 +33,9 @@ export const NewsContainer = ({ limit, showTitle = false }) => {
   return (
     <>
       {showTitle && (
-        <div ref={element} className="title">
+        <TitleTag ref={element} className="title">
           • NEWS •
-        </div>
+        </TitleTag>
       )}
       <div className="newsContainer">
         {displayedNews.map((news, index) => (
@@ -40,7 +44,7 @@ export const NewsContainer = ({ limit, showTitle = false }) => {
               ref={element}
               className="image"
               src={"/images/news/" + news.image}
-              alt={news.content}
+              alt={news.content.replace(/<[^>]+>/g, "")}
             />
             <div ref={element} className="date">
               {news.date}

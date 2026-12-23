@@ -8,7 +8,7 @@ export const NewsPage = (props) => {
     <>
       <Navbar />
       <div className="page newspage">
-        <NewsContainer showTitle={true} />
+        <NewsContainer showTitle={true} titleTag="h1" />
       </div>
       <Footer />
     </>

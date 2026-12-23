@@ -30,9 +30,9 @@ export const ProjectPage = (props) => {
     <>
       <Navbar />
       <div className="page">
-        <div ref={element} className="title">
+        <h1 ref={element} className="title">
           • PROJECTS •
-        </div>
+        </h1>
         <div className="project">
           <div className="contents left">
             <div ref={element} className="title">

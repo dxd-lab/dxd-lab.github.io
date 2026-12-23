@@ -11,10 +11,22 @@ import peopleData from "../../Data/people.json";
 // Import styles
 import "./pages.css";
 
+// Find a publication by its array index, pdf id, or slugified title
+const findPublication = (id) => {
+  const index = parseInt(id);
+  if (!isNaN(index) && index >= 0 && index < publicationData.length) {
+    return publicationData[index];
+  }
+  return publicationData.find(
+    (pub) =>
+      pub.pdf === id ||
+      pub.title.toLowerCase().replace(/\s+/g, "-") === id.toLowerCase(),
+  );
+};
+
 export const ResearchPage = () => {
   const { id } = useParams();
-  const [publication, setPublication] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const publication = findPublication(id);
   // State to hold the loaded BibTeX text
   const [bibtexText, setBibtexText] = useState("");
   // State to track loading status for BibTeX
@@ -23,24 +35,6 @@ export const ResearchPage = () => {
   const [bibtexError, setBibtexError] = useState(null);
   // State to show 'Copied!' message
   const [bibtexCopied, setBibtexCopied] = useState(false);
-
-  useEffect(() => {
-    // Find the publication with the matching ID
-    // Assuming ID is the index in the array
-    const index = parseInt(id);
-    if (!isNaN(index) && index >= 0 && index < publicationData.length) {
-      setPublication(publicationData[index]);
-    } else {
-      // Try to find by matching some other field like pdf or title
-      const foundPublication = publicationData.find(
-        (pub) =>
-          pub.pdf === id ||
-          pub.title.toLowerCase().replace(/\s+/g, "-") === id.toLowerCase(),
-      );
-      setPublication(foundPublication || null);
-    }
-    setLoading(false);
-  }, [id]);
 
   // Effect to fetch BibTeX file if publication.bibtex exists
   useEffect(() => {
@@ -112,9 +106,7 @@ export const ResearchPage = () => {
     <>
       <Navbar />
       <div className="page">
-        {loading ? (
-          <div className="loading">Loading...</div>
-        ) : publication && publication.web ? (
+        {publication && publication.web ? (
           <>
             {/* Display publication venue above the title */}
             <div ref={element} className="publication-venue">
@@ -129,26 +121,23 @@ export const ResearchPage = () => {
               )}
             </div>
 
-            {/* Check if the publication title contains a colon */}
-            {publication.title.includes(":") ? (
-              <>
-                {/* If title has colon, split it and display the first part as title */}
-                <div ref={element} className="publication-title">
-                  {/* Extract the part before the colon */}
-                  {publication.title.split(":")[0]}
-                </div>
-                {/* Display the part after the colon as subtitle */}
-                <div ref={element} className="publication-subtitle">
-                  {/* Extract the part after the colon and trim any leading whitespace */}
-                  {publication.title.split(":")[1].trim()}
-                </div>
-              </>
-            ) : (
-              /* If no colon in title, display the entire title as subtitle */
-              <div ref={element} className="publication-subtitle">
-                {publication.title}
-              </div>
-            )}
+            {/* Show the part before a colon as title and the rest as subtitle */}
+            <h1 className="publication-heading">
+              {publication.title.includes(":") ? (
+                <>
+                  <span ref={element} className="publication-title">
+                    {publication.title.split(":")[0]}
+                  </span>{" "}
+                  <span ref={element} className="publication-subtitle">
+                    {publication.title.split(":")[1].trim()}
+                  </span>
+                </>
+              ) : (
+                <span ref={element} className="publication-subtitle">
+                  {publication.title}
+                </span>
+              )}
+            </h1>
             {/* Author profiles with circular images */}
             <div ref={element} className="author-profiles-container">
               {/* Group authors into rows of maximum 5 */}

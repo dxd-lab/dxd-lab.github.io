@@ -21,7 +21,7 @@
     "deploy": "gh-pages -d build",
     "start": "vite",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   }
 }

@@ -56,9 +56,9 @@ export const MainPage = (props) => {
     <>
       <Navbar />
       <div className="banner">
-        <div ref={element} className="title">
+        <h1 ref={element} className="title">
           DATA &nbsp;INTERACTION &nbsp;DESIGN
-        </div>
+        </h1>
         <div ref={element} className="description">
           DxD Lab is a Human-Computer Interaction research <br />
           group in the Department of Industrial Design at KAIST

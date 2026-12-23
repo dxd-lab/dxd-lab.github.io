@@ -43,6 +43,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Page headings are <h1> for search engines; their classes define the look. */
+:where(h1.title, h1.publication-heading) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;

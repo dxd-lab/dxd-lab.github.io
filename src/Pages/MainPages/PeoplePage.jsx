@@ -72,9 +72,9 @@ export const PeoplePage = (props) => {
             </div> */}
       <div className="page">
         {/* Page title with animation effect */}
-        <div ref={element} className="title">
+        <h1 ref={element} className="title">
           <span>• PEOPLE •</span>
-        </div>
+        </h1>
         <div className="container">
           {/* Filter and map through people data to show only current members */}
           {peopledata

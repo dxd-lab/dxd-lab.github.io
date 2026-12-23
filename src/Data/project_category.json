@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "health-ai",
+    "field": "health",
+    "title": "Human-Centered AI for Health",
+    "banner": "/images/project/digital_health.png",
+    "description": "We build and evaluate the next generation of interactive systems for mental health and well-being. We move beyond simple tracking, utilizing generative AI and novel interaction paradigms to create tools for human-AI co-creation in therapeutic journaling, data-driven self-reflection, and designing new approaches to understanding personal data."
+  },
+  {
+    "slug": "collectives",
+    "field": "collectives",
+    "title": "Human-AI Agent Collectives",
+    "banner": "/images/project/human_ai_interaction.png",
+    "description": "We design Human-Agent Collectives (HACs) to move beyond the 1-to-1 paradigm, enabling collaboration on complex tasks that require human creativity and nuanced teamwork. Supported by Google, our research explores collective curation—a new interaction primitive that allows users to act as orchestrators, defining the composition, roles, and dynamics of their AI teams."
+  },
+  {
+    "slug": "accessibility",
+    "field": "accessibility",
+    "title": "Neurodiversity, Accessibility & Algorithmic Inclusion",
+    "banner": "/images/project/inclusive_by_design.png",
+    "description": "Grounded in Participatory Design, we design inclusive systems with neurodiverse individuals and people with disabilities. Our research follows two interconnected paths: we build novel assistive technologies to augment human capability, and we critically audit and redesign algorithm-driven platforms to ensure they are accessible, fair, and empowering for all."
+  },
+  {
+    "slug": "alignment",
+    "field": "alignment",
+    "title": "Socio-Technical Auditing for AI Alignment",
+    "banner": "/images/project/data_storytelling.png",
+    "description": "How do we ensure complex AI models are effective and aligned with human values? Our research addresses this challenge by developing methods for both technical evaluation and socio-technical auditing. This involves two interconnected perspectives: we build novel benchmarks and analyze training data to measure model capabilities rigorously, and we investigate the real-world impact of these algorithms to guide the alignment process."
+  }
+]

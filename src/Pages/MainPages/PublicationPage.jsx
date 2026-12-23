@@ -6,6 +6,11 @@ import bibdata from "../../Data/bib.json";
 import peopleData from "../../Data/people.json";
 import { Link } from "react-router-dom";
 
+// Names of all lab members (current and former), for highlighting authors
+const labMemberNames = new Set(
+  peopleData.map((person) => person.name.toLowerCase().trim()),
+);
+
 export const PublicationPage = (props) => {
   const element = useCallback((node) => {
     const options = {
@@ -29,7 +34,7 @@ export const PublicationPage = (props) => {
     }
   }, []);
 
-  const [isMobile, setIsMobile] = useState(Number(window.innerWidth <= 992));
+  const [isMobile, setIsMobile] = useState(0);
   const label = [
     [
       "Human-Centered AI for Health",
@@ -46,6 +51,8 @@ export const PublicationPage = (props) => {
       setIsMobile(Number(window.innerWidth <= 992));
     };
 
+    // Set after mount: the page is prerendered without a window
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     // Cleanup function
@@ -56,19 +63,20 @@ export const PublicationPage = (props) => {
 
   const [fieldValue, setFieldValue] = useState("all");
   const [typeValue, setTypeValue] = useState("all");
-  const [yearList, setYearList] = useState([]);
 
-  // Create a array of DxD Lab member names for quick lookup
-  const [dxdLabMembers, setDxdLabMembers] = useState([]);
-
-  useEffect(() => {
-    // Extract all lab member names (both current and former)
-    // Normalize names to lowercase for case-insensitive comparison
-    const memberNames = peopleData.map((person) =>
-      person.name.toLowerCase().trim(),
-    );
-    setDxdLabMembers(memberNames);
-  }, []);
+  // Years that have at least one publication matching the selected filters
+  const yearList = [
+    ...new Set(
+      bibdata
+        .filter(
+          (bib) =>
+            bib.year &&
+            (fieldValue === "all" || bib.field.includes(fieldValue)) &&
+            (typeValue === "all" || bib.type === typeValue),
+        )
+        .map((bib) => bib.year),
+    ),
+  ];
 
   // Function to highlight DxD Lab members in author lists
   const highlightLabMembers = (authorString) => {
@@ -93,7 +101,7 @@ export const PublicationPage = (props) => {
     return authorList.map((author, index) => {
       // Case-insensitive comparison; ignore trailing contribution markers like "*"
       const normalizedAuthor = author.replace(/\*/g, "").trim().toLowerCase();
-      const isLabMember = dxdLabMembers.includes(normalizedAuthor);
+      const isLabMember = labMemberNames.has(normalizedAuthor);
 
       return (
         <span key={index}>
@@ -108,47 +116,13 @@ export const PublicationPage = (props) => {
     });
   };
 
-  function getYear(currentbib) {
-    let newYearList = [];
-    for (let i = 0; i < currentbib.length; i++) {
-      if (currentbib[i].year && !newYearList.includes(currentbib[i].year)) {
-        newYearList = [...newYearList, currentbib[i].year];
-      }
-    }
-    return newYearList;
-  }
-
-  useEffect(() => {
-    setYearList(getYear(bibdata));
-  }, []);
-
-  useEffect(() => {
-    if (fieldValue !== "all" && typeValue !== "all") {
-      setYearList(
-        getYear(
-          bibdata.filter(
-            (bib) => bib.field.includes(fieldValue) && bib.type === typeValue,
-          ),
-        ),
-      );
-    } else if (fieldValue !== "all") {
-      setYearList(
-        getYear(bibdata.filter((bib) => bib.field.includes(fieldValue))),
-      );
-    } else if (typeValue !== "all") {
-      setYearList(getYear(bibdata.filter((bib) => bib.type === typeValue)));
-    } else {
-      setYearList(getYear(bibdata));
-    }
-  }, [fieldValue, typeValue]);
-
   return (
     <>
       <Navbar />
       <div className="page">
-        <div ref={element} className="title">
+        <h1 ref={element} className="title">
           • PUBLICATIONS •
-        </div>
+        </h1>
         <div ref={element} className="selection">
           <SegmentedControl
             name="field"

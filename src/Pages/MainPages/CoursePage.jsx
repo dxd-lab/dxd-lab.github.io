@@ -31,7 +31,7 @@ export const CoursePage = (props) => {
         <>
             <Navbar/>        
             <div className='page'>
-                <div ref={element} className='title'>Course</div>
+                <h1 ref={element} className='title'>Course</h1>
                 <div className='courseContainer'>
                     {coursedata.map(course => 
                         <div className='course' key={course.title}>

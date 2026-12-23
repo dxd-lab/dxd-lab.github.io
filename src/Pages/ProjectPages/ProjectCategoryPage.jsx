@@ -5,8 +5,7 @@ import "./project.css";
 import projectdata from "../../Data/project.json";
 
 export const ProjectCategoryPage = ({
-  bannerSrc,
-  bannerAlt,
+  banner,
   title,
   description,
   field,
@@ -99,12 +98,12 @@ export const ProjectCategoryPage = ({
         <img
           ref={element}
           className="project_banner"
-          src={bannerSrc}
-          alt={bannerAlt}
+          src={banner}
+          alt={title}
         />
-        <div ref={element} className="title">
+        <h1 ref={element} className="title">
           {title}
-        </div>
+        </h1>
         <div ref={element} className="project_description">
           {description}
         </div>
